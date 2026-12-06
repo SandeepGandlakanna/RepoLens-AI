@@ -2,8 +2,12 @@
 import streamlit as st
 import requests
 import time
+import os
 
-API_URL = "http://127.0.0.1:8000/ask"
+API_URL =os.getenv(
+    "BACKEND_URL",
+    "http://127.0.0.1:8000"
+).rstrip("/") + "/ask"
 
 st.set_page_config(
     page_title="RepoLens AI",
